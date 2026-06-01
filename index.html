@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hours To Minutes Converter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#7f1d1d);
+}
+
+.converter-card{
+    width:400px;
+    max-width:90%;
+    padding:35px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:
+    0 8px 32px rgba(0,0,0,0.4);
+    text-align:center;
+    animation:fadeIn 1s ease;
+}
+
+.converter-card h1{
+    color:white;
+    margin-bottom:25px;
+    font-size:2rem;
+}
+
+.input-box{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    font-size:1rem;
+    margin-bottom:20px;
+    background:white;
+}
+
+.convert-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(to right,#22c55e,#16a34a);
+    color:white;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.convert-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.result{
+    margin-top:25px;
+    color:white;
+    font-size:1.4rem;
+    font-weight:600;
+}
+
+.icon{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:480px){
+
+    .converter-card{
+        padding:25px;
+    }
+
+    .converter-card h1{
+        font-size:1.5rem;
+    }
+
+    .result{
+        font-size:1.2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="converter-card">
+
+    <div class="icon">⏰</div>
+
+    <h1>Hours To Minutes</h1>
+
+    <input
+    type="number"
+    id="valuebox"
+    class="input-box"
+    placeholder="Enter Hours">
+
+    <button
+    class="convert-btn"
+    onclick="convertValue()">
+    Convert
+    </button>
+
+    <div id="output" class="result"></div>
+
+</div>
+
+<script>
+
+function convertValue(){
+
+    let hours =
+    document.getElementById("valuebox").value;
+
+    if(hours === ""){
+        document.getElementById("output").innerHTML =
+        "Please enter hours";
+        return;
+    }
+
+    let minutes = hours * 60;
+
+    document.getElementById("output").innerHTML =
+    `${hours} Hour(s) = ${minutes} Minutes`;
+}
+
+</script>
+
+</body>
+</html>
